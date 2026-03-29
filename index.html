@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Paw & Sparkle | Dogs & Jewellery - KES | WhatsApp Booking</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* CSS Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* Light Theme (default) */
+    :root {
+      --bg-body: #fefaf5;
+      --text-primary: #2c2418;
+      --card-bg: #ffffff;
+      --header-bg: #fff8f0;
+      --border-color: #f0e3d4;
+      --btn-primary-bg: #c26e3c;
+      --btn-primary-hover: #a1552c;
+      --btn-outline-border: #c26e3c;
+      --btn-outline-color: #c26e3c;
+      --feature-bg: #fff7ef;
+      --info-bg: #e7d9ce30;
+      --footer-border: #eedfcb;
+    }
+
+    body.dark {
+      --bg-body: #1e1b17;
+      --text-primary: #f0e6db;
+      --card-bg: #2c2823;
+      --header-bg: #2a251f;
+      --border-color: #3e352b;
+      --btn-primary-bg: #c47b4a;
+      --btn-primary-hover: #b06436;
+      --btn-outline-border: #c47b4a;
+      --btn-outline-color: #c47b4a;
+      --feature-bg: #2e2822;
+      --info-bg: #2a241e;
+      --footer-border: #3e352b;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg-body);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+      transition: background 0.2s, color 0.2s;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    /* Container – responsive max-width for all screens */
+    .container {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 5%;
+    }
+
+    /* For extra large screens, limit content width for readability */
+    @media (min-width: 1920px) {
+      .container {
+        max-width: 1800px;
+        padding: 0 8%;
+      }
+    }
+
+    @media (min-width: 2560px) {
+      .container {
+        max-width: 2200px;
+        padding: 0 10%;
+      }
+    }
+
+    /* Header */
+    header {
+      background: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo h1 {
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c47b4a, #a5582c);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      font-size: 0.85rem;
+      font-weight: 400;
+      color: #8b6b4d;
+      display: block;
+    }
+    body.dark .logo span {
+      color: #c7a77b;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: clamp(16px, 4vw, 32px);
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      color: var(--text-primary);
+      transition: 0.2s;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover {
+      color: #c26e3c;
+    }
+    .theme-toggle {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 40px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      color: var(--text-primary);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      transform: translateY(-2px);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--btn-outline-border);
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-weight: 500;
+      color: var(--btn-outline-color);
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+    .btn-outline:hover {
+      background: var(--btn-outline-border);
+      color: white;
+    }
+    .whatsapp-btn {
+      background: #25D366;
+      color: white;
+      border: none;
+    }
+    .whatsapp-btn:hover {
+      background: #128C7E;
+    }
+
+    /* Section Titles */
+    .section-title {
+      font-size: clamp(1.8rem, 6vw, 2.5rem);
+      font-weight: 700;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+      width: 100%;
+    }
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: #e4bc9a;
+      margin: 8px auto 0;
+      border-radius: 4px;
+    }
+
+    /* Grid – fully responsive */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      transition: all 0.25s ease;
+      border: 1px solid var(--border-color);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 30px rgba(0,0,0,0.08);
+    }
+    .card-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      color: #a9714b;
+      font-weight: 500;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+    .price {
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--btn-primary-bg);
+      margin: 12px 0;
+    }
+    .card-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: auto;
+      flex-wrap: wrap;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: space-between;
+      margin: 40px 0;
+    }
+    .feature-item {
+      flex: 1;
+      min-width: 200px;
+      background: var(--feature-bg);
+      padding: 24px;
+      border-radius: 30px;
+      text-align: center;
+    }
+
+    /* Booking Section */
+    .booking-section {
+      background: linear-gradient(100deg, var(--feature-bg) 0%, var(--card-bg) 100%);
+      border-radius: 48px;
+      padding: clamp(32px, 5vw, 48px) clamp(24px, 4vw, 32px);
+      margin: 60px 0;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 60px;
+      border: 1px solid var(--border-color);
+      background: var(--card-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-strip {
+      background: var(--info-bg);
+      border-radius: 40px;
+      padding: 28px;
+      text-align: center;
+      margin: 30px 0;
+    }
+
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--footer-border);
+      margin-top: 60px;
+      color: #6f5a46;
+    }
+
+    .show-more-btn {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 30px;
+    }
+
+    /* Social Icons */
+    .social-icons {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+    .social-icons a {
+      color: var(--text-primary);
+      font-size: 1.6rem;
+      transition: 0.2s;
+    }
+    .social-icons a:hover {
+      color: #c26e3c;
+      transform: translateY(-3px);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        text-align: center;
+      }
+      .nav-links {
+        justify-content: center;
+      }
+      .container {
+        padding: 0 20px;
+      }
+    }
+
+    /* Large screens: keep content centered and readable */
+    @media (min-width: 1400px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    @media (min-width: 2000px) {
+      .grid-4 {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+    @media (min-width: 3000px) {
+      .grid-4 {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .promo-badge {
+      background: #cfa97c;
+      color: #2b1f14;
+      font-weight: bold;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 50px;
+      font-size: 0.7rem;
+    }
+    button, .btn-primary, .btn-outline {
+      cursor: pointer;
+    }
+
+    /* Custom calendar icon styling (using Font Awesome but with attribution) */
+    .calendar-icon {
+      margin-right: 8px;
+      font-size: 1.2rem;
+      vertical-align: middle;
+    }
+    .attribution {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .attribution a {
+      color: #c26e3c;
+      text-decoration: none;
+    }
+    .attribution a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>Paw & Sparkle <i class="fas fa-paw"></i> <i class="fas fa-gem"></i></h1>
+        <span>dogs | training | vintage jewels | WhatsApp booking</span>
+      </div>
+      <div class="nav-links">
+        <a href="#dogs">Dog Gallery</a>
+        <a href="#jewellery">Jewellery</a>
+        <a href="#booking">Book a Pup</a>
+        <a href="#features">Benefits</a>
+        <button class="theme-toggle" id="themeToggleBtn"><i class="fas fa-moon"></i> <i class="fas fa-sun"></i> Theme</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div style="text-align: center; margin: 40px 0 20px;">
+      <span class="promo-badge"><i class="fas fa-star"></i> Starlight inside ✨</span>
+      <h1 style="font-size: clamp(2rem, 8vw, 3.5rem); margin: 20px 0 10px;">Find your soulmate<br> & timeless elegance</h1>
+      <p style="max-width: 600px; margin: 0 auto 30px; color: var(--text-primary);">Premium dog companionship, expert training & handcrafted jewellery — all in KES.</p>
+      <a href="#dogs" class="btn-primary"><i class="fas fa-dog"></i> Meet our dogs</a>
+      <a href="#jewellery" class="btn-outline" style="margin-left: 12px;"><i class="fas fa-ring"></i> Shop jewellery</a>
+    </div>
+  </div>
+
+  <!-- DOG GALLERY SECTION -->
+  <div class="container" id="dogs">
+    <h2 class="section-title">🐕 Our Royal Canines</h2>
+    <p style="text-align: center; margin-bottom: 20px;">Luxury purebreds & rescues — each dog comes with health guarantee & training starter.</p>
+    <div id="dogGalleryContainer" class="grid-4"></div>
+    <div style="text-align: center; margin: 10px 0 40px;">
+      <button id="toggleDogGalleryBtn" class="btn-outline show-more-btn"><i class="fas fa-chevron-down"></i> Show more dogs</button>
+    </div>
+  </div>
+
+  <!-- JEWELLERY SECTION -->
+  <div class="container" id="jewellery">
+    <h2 class="section-title">✨ Jewellery Atelier (KES)</h2>
+    <p style="text-align: center;">Chains, earrings, vintage badges & rings — handpicked elegance.</p>
+    <div class="grid-4" id="jewelleryContainer"></div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="container" id="features">
+    <div class="features-grid">
+      <div class="feature-item">
+        <i class="fas fa-dog"></i>
+        <h3>Best dog training</h3>
+        <p>Certified trainers & behaviourists — proven results.</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-gem"></i>
+        <h3>Vintage & modern jewels</h3>
+        <p>Ethically sourced chains, rings & badges, 1yr warranty.</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-heart"></i>
+        <h3>Lifetime support</h3>
+        <p>Free first vet check & jewellery sizing for every purchase.</p>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-truck"></i>
+        <h3>Fast delivery KE</h3>
+        <p>Free shipping on jewellery orders over KES 12,000.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPECIAL BENEFITS -->
+  <div class="container">
+    <div style="background: var(--feature-bg); border-radius: 48px; padding: 36px 28px; margin: 40px 0;">
+      <h3 style="font-size: clamp(1.5rem, 5vw, 1.8rem); text-align: center;">🌟 Special Benefits For You 🌟</h3>
+      <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; margin-top: 30px;">
+        <div><i class="fas fa-check-circle"></i> Free 30-min training session with each dog adoption</div>
+        <div><i class="fas fa-check-circle"></i> Complimentary jewellery polishing cloth</div>
+        <div><i class="fas fa-check-circle"></i> 10% off first jewellery + dog bundle</div>
+        <div><i class="fas fa-check-circle"></i> Exclusive “Pork big-set” welcome gift (worth KES 65,000)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOOKING SECTION (WhatsApp chat link) -->
+  <div class="container" id="booking">
+    <div class="booking-section">
+      <h2 class="section-title" style="margin-top: 0;">
+        <i class="fas fa-calendar-alt calendar-icon"></i> Book a VIP Dog Meeting
+      </h2>
+      <p style="text-align: center; margin-bottom: 30px;">Reserve a time to meet your future furry friend, virtual or in-person. We’ll also assist with jewellery pairing!</p>
+      <form id="dogBookingForm">
+        <div class="form-row">
+          <div class="form-group"><input type="text" placeholder="Your full name" id="bookingName" required></div>
+          <div class="form-group"><input type="email" placeholder="Email address" id="bookingEmail" required></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <select id="selectedDogBooking" required>
+              <option value="">-- Choose a dog star --</option>
+            </select>
+          </div>
+          <div class="form-group"><input type="date" id="bookingDate" required></div>
+        </div>
+        <div class="form-group"><textarea rows="2" placeholder="Tell us which jewellery you like (e.g., Heritage Silver Chain, Pearl Earrings...) or any other requests" id="bookingMsg"></textarea></div>
+        <div style="text-align: center;">
+          <button type="submit" class="btn-primary whatsapp-btn" style="background:#25D366;"><i class="fab fa-whatsapp"></i> Book a meeting</button>
+        </div>
+        <p id="bookingFeedback" style="margin-top: 16px; text-align: center; font-weight: 500;"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- INFO STRIP with Nairobi location and phone number -->
+  <div class="container">
+    <div class="info-strip">
+      <i class="fas fa-store"></i> <strong>Information</strong> — Located in Nairobi Town, Kenya | 42 Kenyatta Avenue, Nairobi CBD | contact@pawandsparkle.co.ke | <strong>☎️ 0742505463</strong><br>
+      ✨ Free jewellery gift wrapping & dog adoption kit included with every purchase. <strong>WhatsApp chat: click the green buttons above</strong>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>© 2025 Paw & Sparkle — Where canine love meets timeless adornment. “Starlight inside, always.”</p>
+  <p style="margin-top: 8px;"><i class="fas fa-trophy"></i> Best dog training & vintage badges award 2025</p>
+  <div class="social-icons">
+    <a href="#" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+    <a href="#" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+    <a href="#" target="_blank" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+    <a href="#" target="_blank" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    <a href="https://wa.me/message/DVHG76IQ5K7JC1" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+  <div class="attribution">
+    <i class="fas fa-calendar-alt"></i> Calendar icon by 
+    <a href="https://www.flaticon.com/free-icons/calendar" title="calendar icons" target="_blank" rel="noopener noreferrer">Freepik - Flaticon</a>
+  </div>
+</footer>
+
+<script>
+  // ---------- DOG DATA (all breeds) ----------
+  const allDogs = [
+    { id: 1, name: "Maximus", breed: "Golden Retriever", price: 240500, image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop", tag: "champion bloodline" },
+    { id: 2, name: "Luna Snow", breed: "Siberian Husky", price: 273000, image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop", tag: "trained in agility" },
+    { id: 3, name: "Charlie", breed: "French Bulldog", price: 377000, image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=300&fit=crop", tag: "rare blue fawn" },
+    { id: 4, name: "Bella Bijou", breed: "Toy Poodle", price: 214500, image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=300&fit=crop", tag: "show quality" },
+    { id: 5, name: "Ace", breed: "German Shepherd", price: 325000, image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop", tag: "loyal guardian" },
+    { id: 6, name: "Bailey", breed: "English Springer Spaniel", price: 189000, image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=300&fit=crop", tag: "energetic & gentle" },
+    { id: 7, name: "Rex", breed: "Rottweiler", price: 298000, image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop", tag: "confident protector" },
+    { id: 8, name: "Brutus", breed: "Neapolitan Mastiff", price: 410000, image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop", tag: "gentle giant" },
+    { id: 9, name: "Zuri", breed: "Rhodesian Ridgeback", price: 355000, image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=300&fit=crop", tag: "brave hunter" },
+    { id: 10, name: "Duke", breed: "Labrador Retriever", price: 199000, image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=300&fit=crop", tag: "family favorite" },
+    { id: 11, name: "Blade", breed: "Doberman Pinscher", price: 340000, image: "https://images.unsplash.com/photo-1568572933382-74d440642117?w=400&h=300&fit=crop", tag: "intelligent & fearless" },
+    { id: 12, name: "Kito", breed: "Basenji", price: 168000, image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop", tag: "barkless wonder" },
+    { id: 13, name: "Tiny", breed: "Chihuahua", price: 95000, image: "https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=400&h=300&fit=crop", tag: "big personality" },
+    { id: 14, name: "Teddy", breed: "Pomeranian", price: 110000, image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=400&h=300&fit=crop", tag: "fluffy companion" },
+    { id: 15, name: "Snowy", breed: "Maltese", price: 125000, image: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=400&h=300&fit=crop", tag: "gentle lapdog" }
+  ];
+
+  const jewelleryItems = [
+    { id: 101, name: "Heritage Silver Chain", category: "Chain", price: 11570, image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop" },
+    { id: 102, name: "Pearl Drop Earrings", category: "Earrings", price: 16120, image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=300&fit=crop" },
+    { id: 103, name: "Vintage Rose Ring", category: "Ring", price: 25870, image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=400&h=300&fit=crop" },
+    { id: 104, name: "Art Deco Enamel Badge", category: "Vintage Badge", price: 5850, image: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?w=400&h=300&fit=crop" }
+  ];
+
+  // Use the provided WhatsApp link (wa.me/message link)
+  const whatsappLink = "https://wa.me/message/DVHG76IQ5K7JC1";
+
+  // Helper: open WhatsApp with custom message using the chat link
+  function openWhatsApp(message) {
+    // Encode message and append to the link
+    window.open(`${whatsappLink}?text=${encodeURIComponent(message)}`, '_blank');
+  }
+
+  // Dog card: "Book a meet" sends WhatsApp with dog details
+  function sendDogWhatsApp(dog) {
+    const msg = `🐕 *Dog Inquiry* 🐕\n\nI'm interested in:\n• Name: ${dog.name}\n• Breed: ${dog.breed}\n• Price: KES ${dog.price.toLocaleString()}\n\nPlease share more details and availability. Thank you!`;
+    openWhatsApp(msg);
+  }
+
+  // Jewellery: "Inquiry" button
+  function sendJewelleryWhatsApp(item) {
+    const msg = `💎 *Jewellery Inquiry* 💎\n\nI'm interested in:\n• ${item.name} (${item.category})\n• Price: KES ${item.price.toLocaleString()}\n\nPlease share availability and payment options. Thanks!`;
+    openWhatsApp(msg);
+  }
+
+  // Booking form: collect all data and send WhatsApp
+  function sendBookingWhatsApp(formData) {
+    const { name, email, dog, date, jewelleryNotes } = formData;
+    let dogInfo = '';
+    if (dog) {
+      const found = allDogs.find(d => d.name === dog);
+      if (found) dogInfo = `🐕 Dog: ${found.name} (${found.breed}) - KES ${found.price.toLocaleString()}`;
+      else dogInfo = `🐕 Dog: ${dog}`;
+    } else {
+      dogInfo = "🐕 No dog selected";
+    }
+    const msg = `*NEW BOOKING REQUEST* 🐾💎\n\n*Customer:* ${name}\n*Email:* ${email}\n*Preferred Date:* ${date}\n\n${dogInfo}\n\n*Jewellery / Notes:* ${jewelleryNotes || "None"}\n\nPlease confirm availability and arrange meeting. Thank you!`;
+    openWhatsApp(msg);
+  }
+
+  // Render dog gallery with only "Book a meet" button
+  let showAllDogs = false;
+  const INITIAL_VISIBLE_COUNT = 4;
+
+  function renderDogGallery() {
+    const container = document.getElementById('dogGalleryContainer');
+    const dogsToShow = showAllDogs ? allDogs : allDogs.slice(0, INITIAL_VISIBLE_COUNT);
+    container.innerHTML = '';
+    dogsToShow.forEach(dog => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img class="card-img" src="${dog.image}" alt="${dog.name}" onerror="this.src='https://placehold.co/400x300?text=Adorable+Dog'">
+        <div class="card-content">
+          <div class="card-title">${dog.name}</div>
+          <div class="card-sub">${dog.breed} • ${dog.tag}</div>
+          <div class="price">KES ${dog.price.toLocaleString()}</div>
+          <div class="card-buttons">
+            <button class="btn-primary book-dog-btn" data-dog-id="${dog.id}"><i class="fab fa-whatsapp"></i> Book a meet</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    // Attach event listeners for book buttons
+    document.querySelectorAll('.book-dog-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const dogId = parseInt(btn.getAttribute('data-dog-id'));
+        const dog = allDogs.find(d => d.id === dogId);
+        if (dog) sendDogWhatsApp(dog);
+      });
+    });
+  }
+
+  function renderJewellery() {
+    const container = document.getElementById('jewelleryContainer');
+    container.innerHTML = '';
+    jewelleryItems.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <img class="card-img" src="${item.image}" alt="${item.name}" onerror="this.src='https://placehold.co/400x300?text=Fine+Jewel'">
+        <div class="card-content">
+          <div class="card-title">${item.name}</div>
+          <div class="card-sub">${item.category}</div>
+          <div class="price">KES ${item.price.toLocaleString()}</div>
+          <div class="card-buttons">
+            <button class="btn-primary inquiry-jewel-btn" data-jewel-id="${item.id}"><i class="fab fa-whatsapp"></i> Inquiry</button>
+          </div>
+        </div>
+      `;
+      container.appendChild(card);
+    });
+    document.querySelectorAll('.inquiry-jewel-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const jewelId = parseInt(btn.getAttribute('data-jewel-id'));
+        const item = jewelleryItems.find(i => i.id === jewelId);
+        if (item) sendJewelleryWhatsApp(item);
+      });
+    });
+  }
+
+  function populateDogSelect() {
+    const select = document.getElementById('selectedDogBooking');
+    select.innerHTML = '<option value="">-- Choose a dog star --</option>';
+    allDogs.forEach(dog => {
+      const option = document.createElement('option');
+      option.value = dog.name;
+      option.textContent = `${dog.name} (${dog.breed}) - KES ${dog.price.toLocaleString()}`;
+      select.appendChild(option);
+    });
+  }
+
+  // Toggle gallery button
+  const toggleBtn = document.getElementById('toggleDogGalleryBtn');
+  function updateToggleButton() {
+    if (showAllDogs) {
+      toggleBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Show fewer dogs';
+    } else {
+      toggleBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Show more dogs';
+    }
+  }
+  toggleBtn.addEventListener('click', () => {
+    showAllDogs = !showAllDogs;
+    renderDogGallery();
+    updateToggleButton();
+  });
+
+  // Booking form: on submit, send WhatsApp and show feedback (no page reload)
+  const bookingForm = document.getElementById('dogBookingForm');
+  const feedback = document.getElementById('bookingFeedback');
+  bookingForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('bookingName').value.trim();
+    const email = document.getElementById('bookingEmail').value.trim();
+    const dog = document.getElementById('selectedDogBooking').value;
+    const date = document.getElementById('bookingDate').value;
+    const jewelleryNotes = document.getElementById('bookingMsg').value.trim();
+
+    if (!name || !email || !dog || !date) {
+      feedback.innerHTML = '❌ Please fill all required fields (name, email, dog, date).';
+      feedback.style.color = '#b1622c';
+      return;
+    }
+    // Send WhatsApp
+    sendBookingWhatsApp({ name, email, dog, date, jewelleryNotes });
+    feedback.innerHTML = `✅ Meeting request sent via WhatsApp! We'll get back to you shortly.`;
+    feedback.style.color = '#2f6b3e';
+    // Optionally reset form after short delay
+    setTimeout(() => {
+      bookingForm.reset();
+      feedback.innerHTML = '';
+    }, 3000);
+  });
+
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggleBtn');
+  themeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  });
+  if (localStorage.getItem('theme') === 'dark') document.body.classList.add('dark');
+
+  // Initial renders
+  renderDogGallery();
+  renderJewellery();
+  populateDogSelect();
+  updateToggleButton();
+</script>
+</body>
+</html>
